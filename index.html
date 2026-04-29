@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GLP-1 GI Tolerance Risk Tool</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f7f4ef;
+      color: #1f2933;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 32px 18px 60px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 34px;
+      line-height: 1.15;
+      color: #102a43;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #243b53;
+    }
+
+    p {
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    .subtitle {
+      color: #52606d;
+      font-size: 18px;
+      margin-bottom: 0;
+    }
+
+    .disclaimer {
+      background: #fff7ed;
+      border-left: 6px solid #f59e0b;
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 15px;
+      color: #7c2d12;
+    }
+
+    .question {
+      border-top: 1px solid #e5e7eb;
+      padding: 18px 0;
+    }
+
+    .question:first-child {
+      border-top: none;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 16px;
+      background: white;
+    }
+
+    button {
+      width: 100%;
+      background: #0f766e;
+      color: white;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 14px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 14px;
+    }
+
+    button:hover {
+      background: #115e59;
+    }
+
+    .result {
+      display: none;
+      margin-top: 22px;
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .low {
+      background: #ecfdf5;
+      border: 2px solid #10b981;
+      color: #064e3b;
+    }
+
+    .medium {
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+      color: #78350f;
+    }
+
+    .high {
+      background: #fef2f2;
+      border: 2px solid #ef4444;
+      color: #7f1d1d;
+    }
+
+    .risk-label {
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .score {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    ul {
+      line-height: 1.7;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .small {
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    @media (max-width: 760px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <div class="card">
+      <h1>GLP-1 GI Tolerance Risk Tool</h1>
+      <p class="subtitle">
+        A simple, transparent prototype to identify patients who may need slower titration and proactive gastrointestinal side-effect support when starting GLP-1 therapy.
+      </p>
+    </div>
+
+    <div class="card disclaimer">
+      <strong>Important:</strong> This is a conceptual clinical workflow prototype. It is not a validated prediction model, does not diagnose disease, and should not replace clinical judgment. It is intended for education, quality improvement, and shared decision-support design.
+    </div>
+
+    <div class="card">
+      <h2>Patient Risk Factors</h2>
+
+      <div class="question">
+        <label for="baselineGI">Baseline GI history</label>
+        <select id="baselineGI">
+          <option value="0">No significant baseline GI symptoms</option>
+          <option value="1">Mild GERD, constipation, bloating, or intermittent symptoms</option>
+          <option value="2">IBS, gastroparesis history, chronic nausea, severe reflux, or frequent GI symptoms</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label for="nauseaSensitivity">History of nausea sensitivity</label>
+        <select id="nauseaSensitivity">
+          <option value="0">Rarely develops nausea with medications or motion</option>
+          <option value="1">Occasional nausea with medications, travel, or illness</option>
+          <option value="2">Frequent nausea, medication intolerance, motion sickness, or prior antiemetic use</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label for="eatingPattern">Baseline eating pattern</label>
+        <select id="eatingPattern">
+          <option value="0">Smaller meals, regular eating pattern</option>
+          <option value="1">Variable meals or occasional large meals</option>
+          <option value="2">Frequent large meals, late-night eating, rapid eating, or high-fat meals</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label for="dosePlan">Planned titration approach</label>
+        <select id="dosePlan">
+          <option value="0">Slow or individualized titration planned</option>
+          <option value="1">Standard titration planned</option>
+          <option value="2">Rapid escalation, limited follow-up, or unclear titration plan</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label for="medAnxiety">Medication concern or anxiety</label>
+        <select id="medAnxiety">
+          <option value="0">Comfortable starting medication</option>
+          <option value="1">Some concern about side effects</option>
+          <option value="2">High concern, prior medication fear, or likely to stop if symptoms occur</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label for="support">Follow-up and support access</label>
+        <select id="support">
+          <option value="0">Clear follow-up plan, easy access to clinician/pharmacy support</option>
+          <option value="1">Some follow-up available</option>
+          <option value="2">Limited follow-up, uncertain access, or patient likely to self-discontinue</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label for="bmi">BMI category</label>
+        <select id="bmi">
+          <option value="0">BMI ≥ 35 kg/m²</option>
+          <option value="1">BMI 30–34.9 kg/m²</option>
+          <option value="2">BMI &lt; 30 kg/m² or using primarily for diabetes without obesity</option>
+        </select>
+      </div>
+
+      <button onclick="calculateRisk()">Generate GI Tolerance Plan</button>
+
+      <div id="result" class="result"></div>
+    </div>
+
+    <div class="card">
+      <h2>How the score works</h2>
+      <p>
+        Each factor is scored from 0 to 2. Higher scores indicate a greater likelihood that the patient may struggle with GLP-1 gastrointestinal tolerance or discontinue early without additional support.
+      </p>
+
+      <div class="grid">
+        <div>
+          <h3>Risk Bands</h3>
+          <ul>
+            <li><strong>0–4:</strong> Low risk</li>
+            <li><strong>5–8:</strong> Medium risk</li>
+            <li><strong>9–14:</strong> High risk</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Clinical Use Case</h3>
+          <ul>
+            <li>Guide titration intensity</li>
+            <li>Trigger early diet counseling</li>
+            <li>Prompt pharmacy or nurse follow-up</li>
+            <li>Reduce avoidable discontinuation</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="small">
+        Suggested framing: “This tool does not predict who will fail GLP-1 therapy. It identifies who may need a more careful start.”
+      </p>
+    </div>
+
+  </div>
+
+  <script>
+    function calculateRisk() {
+      const fields = [
+        "baselineGI",
+        "nauseaSensitivity",
+        "eatingPattern",
+        "dosePlan",
+        "medAnxiety",
+        "support",
+        "bmi"
+      ];
+
+      let score = 0;
+
+      fields.forEach(id => {
+        score += Number(document.getElementById(id).value);
+      });
+
+      const resultDiv = document.getElementById("result");
+      let riskClass = "";
+      let riskLabel = "";
+      let interpretation = "";
+      let plan = "";
+
+      if (score <= 4) {
+        riskClass = "low";
+        riskLabel = "Low GI Tolerance Risk";
+        interpretation = "This patient may be appropriate for standard GLP-1 initiation with routine counseling and usual follow-up.";
+        plan = `
+          <ul>
+            <li>Use standard starting dose.</li>
+            <li>Provide basic counseling on nausea, fullness, constipation, and meal size.</li>
+            <li>Advise smaller meals and slower eating during the first month.</li>
+            <li>Escalate dose only if the patient is tolerating therapy.</li>
+          </ul>
+        `;
+      } else if (score <= 8) {
+        riskClass = "medium";
+        riskLabel = "Medium GI Tolerance Risk";
+        interpretation = "This patient may benefit from proactive GI counseling and a slower or more flexible titration plan.";
+        plan = `
+          <ul>
+            <li>Consider slower titration or holding each dose longer before escalation.</li>
+            <li>Provide a written GI starter plan before the first dose.</li>
+            <li>Recommend smaller meals, lower-fat meals, hydration, and stopping at early satiety.</li>
+            <li>Check in during weeks 1–2 and again before dose escalation.</li>
+            <li>Consider constipation prevention if baseline risk is present.</li>
+          </ul>
+        `;
+      } else {
+        riskClass = "high";
+        riskLabel = "High GI Tolerance Risk";
+        interpretation = "This patient may be at increased risk for early intolerance or self-discontinuation unless therapy is started with a structured support plan.";
+        plan = `
+          <ul>
+            <li>Use an ultra-slow titration approach when clinically appropriate.</li>
+            <li>Do not escalate dose until symptoms are mild or resolved.</li>
+            <li>Schedule early follow-up within 1–2 weeks of initiation.</li>
+            <li>Provide clear instructions for nausea, vomiting, constipation, and reduced intake.</li>
+            <li>Consider clinician-approved PRN symptom medications where appropriate.</li>
+            <li>Use shared decision-making before each dose increase.</li>
+          </ul>
+        `;
+      }
+
+      resultDiv.className = "result " + riskClass;
+      resultDiv.style.display = "block";
+
+      resultDiv.innerHTML = `
+        <div class="risk-label">${riskLabel}</div>
+        <div class="score">Total Score: ${score} / 14</div>
+        <p><strong>Interpretation:</strong> ${interpretation}</p>
+        <p><strong>Suggested GI Tolerance Plan:</strong></p>
+        ${plan}
+        <p class="small">
+          This recommendation is a prototype support pathway and should be adapted to local prescribing guidance, medication availability, and clinician judgment.
+        </p>
+      `;
+
+      resultDiv.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  </script>
+</body>
+</html>
